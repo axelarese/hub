@@ -1,7 +1,8 @@
-import { DevUserPicker } from "@/components/dev-user-picker";
+import { AccountVariants } from "./prototype/account-variants";
 
 // Feature 1 · SSO — slot in the header. Keep the name and the props.
-// Until SSO is built it shows the dojo user picker. SSO replaces it: name, role, "Sign out".
+// PROTOTYPE: three variants behind ?variant=A|B|C (and ?as=employee|manager|admin). Also hosts the
+// floating switcher. The dev user picker is not shown here; the real version replaces all of this.
 export async function AccountMenu({ user }: { user: { id: string; name: string; role: string } }) {
-  return <DevUserPicker meId={user.id} />;
+  return <AccountVariants user={user} />;
 }
